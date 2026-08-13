@@ -158,5 +158,16 @@
           program = "${self.packages.${system}.default}/bin/unpin-readme";
         };
       });
+
+      # CI manifest read by unpins/action-build (`nix eval .#manifest`), same
+      # hand-rolled shape as unpins/unpin: no mkStandaloneFlake here, and
+      # `smoke` has no workflow input, so this attr is the only way to opt in.
+      # Without it action-build skips the smoke on every runner AND skips the
+      # whole smoke_windows job, leaving the .exe never executed anywhere.
+      # package_name still comes from the workflow's `with:`.
+      manifest = {
+        smoke = [ "--version" ];
+        smoke_pattern = "^unpin-readme [0-9]+\\.[0-9]+";
+      };
     };
 }
