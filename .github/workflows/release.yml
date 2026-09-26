@@ -15,7 +15,6 @@ jobs:
     with:
       # No `.#manifest` in this hand-rolled flake — pass inputs explicitly.
       package_name: 'unpin-readme'
-      package_data: false
       # First-party unpins software, versioned from Cargo.toml (not a
       # repackaged upstream like unpin-man) — tags as v<version>, like unpin.
       own_software: true

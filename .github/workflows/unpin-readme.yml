@@ -23,6 +23,5 @@ jobs:
       # explicitly, exactly like unpin's workflow, or resolve errors on a
       # missing package_name.
       package_name: 'unpin-readme'
-      package_data: false
     secrets:
       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
